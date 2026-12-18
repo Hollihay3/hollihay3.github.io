@@ -267,6 +267,15 @@ button{font:inherit;cursor:pointer}
   html{scroll-behavior:auto}
 }
 
+/* photography grid */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,230px);grid-auto-flow:dense;gap:12px;margin-top:8px}
+.pgrid figure{margin:0;overflow:hidden;border-radius:14px;background:#0001}
+.pgrid figure.wide{grid-column:span 2}
+.pgrid figure.tall{grid-column:span 2;grid-row:span 2}
+.pgrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pgrid figure:hover img{transform:scale(1.04)}
+@media(max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(130px,38vw,240px)}.pgrid figure.tall{grid-row:span 2}}
+
 /* VIEWFINDER INTRO */
 #vf{position:fixed;inset:0;z-index:2147483000;pointer-events:auto}
 #vf .blur{position:absolute;inset:0;background:#0003;-webkit-backdrop-filter:blur(18px) brightness(.75);backdrop-filter:blur(18px) brightness(.75);transition:-webkit-backdrop-filter 1s cubic-bezier(.5,0,.2,1),backdrop-filter 1s cubic-bezier(.5,0,.2,1),background 1s}
@@ -297,6 +306,13 @@ button{font:inherit;cursor:pointer}
 #vf.out{opacity:0;transition:opacity .3s;pointer-events:none}
 @media(max-width:600px){#vf .rec,#vf .m2{left:0}#vf .m1,#vf .m3{right:0}#vf .rec,#vf .m1{top:66px}#vf .m2,#vf .m3{bottom:66px}#vf .vskip{transform:translateY(110px)}}
 /* END VIEWFINDER INTRO */
+/* CARDS NO ORPHAN: 4 across, 2x2, or 1 column; never 3 + 1 */
+.doors{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1199px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.doors{grid-template-columns:minmax(0,1fr)}}
+/* HERO STACKED ON DESKTOP TOO (Holli prefers phones under the headline) */
+@media(min-width:861px){.hero{padding-top:84px}.hero .hgrid{grid-template-columns:minmax(0,1fr);gap:0}.hero .phones{height:420px;max-width:440px;width:100%;margin:6px auto 0;transform:none}.hero .type{min-height:1.9em;font-size:clamp(46px,6.6vw,104px)}.hero .hbtns{margin-top:12px}}
+
 </style>
 </head>
 <body>
@@ -351,7 +367,7 @@ button{font:inherit;cursor:pointer}
         <div class="door rv d1" data-go="ventures" role="link" tabindex="0"><img src="a/ii-photo.jpg" alt=""><span class="n">two</span><div class="body"><h3>Entre&shy;preneurship</h3><span class="tag">Building and backing founders</span>
           <ul class="subs"><li><a href="#innovation-e">Innovation Institute</a></li><li><a href="#classwork">Ventures &amp; pitches</a></li><li><a href="#lyc">Love Your City</a></li></ul></div></div>
         <div class="door rv d2" data-go="film" role="link" tabindex="0"><img src="a/still1.jpg" alt=""><span class="n">three</span><div class="body"><h3>Film &amp; documentary</h3><span class="tag">Director · Producer · Archivist</span>
-          <ul class="subs"><li><a href="#tarot">Tarot in a Hearse</a></li><li><a href="#kapwa">Kapwa</a></li><li><a href="#tiki">Talking Tiki</a></li></ul></div></div>
+          <ul class="subs"><li><a href="#tarot">Tarot in a Hearse</a></li><li><a href="#kapwa">Kapwa</a></li><li><a href="#tiki">Talking Tiki</a></li><li><a href="#photo">Photography</a></li></ul></div></div>
         <div class="door rv d3" data-go="about" role="link" tabindex="0"><img src="a/holli.jpg" alt="" style="object-position:50% 20%"><span class="n">four</span><div class="body"><h3>About me</h3><span class="tag">Tulane '27 · 3.9 GPA</span>
           <ul class="subs"><li><a href="#about">Who I am</a></li><li><a href="#skills">Skills &amp; tools</a></li><li><a href="#contact">Contact</a></li></ul></div></div>
       </div>
@@ -481,7 +497,7 @@ button{font:inherit;cursor:pointer}
     <a class="back" href="#contents">← Contents</a>
     <h1 class="disp">Film <span class="it">&amp; documentary</span></h1>
     <p>Directing, producing, editing and archival research: the long-form side of the same storytelling.</p>
-    <nav class="subnav"><a href="#tarot">Tarot in a Hearse</a><a href="#kapwa">Kapwa</a><a href="#tiki">Talking Tiki</a></nav>
+    <nav class="subnav"><a href="#tarot">Tarot in a Hearse</a><a href="#kapwa">Kapwa</a><a href="#tiki">Talking Tiki</a><a href="#photo">Photography</a></nav>
   </div></header>
   <div class="strip" aria-hidden="true"><div class="reel" id="reel"></div></div>
 
@@ -511,6 +527,23 @@ button{font:inherit;cursor:pointer}
         <p>An independent study with my professor, working as an archival intern on her documentary.</p>
         <p><a class="link" href="https://talkingtikifilm.com/" target="_blank" rel="noopener">Visit the film's site ↗</a></p></div>
       <div class="screen rv d1"><video class="bg" src="a/tiki.mp4" autoplay muted loop playsinline poster="a/tiki.jpg" style="width:100%;aspect-ratio:auto" aria-label="Talking Tiki film website"></video></div>
+    </div>
+  </div></section>
+
+  <section class="band proj" id="photo"><div class="wrap">
+    <div class="ptop rv">
+      <div><p class="role">Photographer</p><h2 class="disp">Photography</h2></div>
+      <div><p>Conceptual and portrait work, shot, styled and edited by me.</p></div>
+    </div>
+    <div class="pgrid">
+      <figure class="rv wide"><img src="a/photo-orbs.jpg" alt="Triptych of three spheres: a mirrored disco strawberry, a glass orb and a red spiral" loading="lazy"></figure>
+      <figure class="rv tall d1"><img src="a/photo-angel.jpg" alt="Portrait of a woman in white with angel wings, seated in profile" loading="lazy"></figure>
+      <figure class="rv"><img src="a/photo-hair.jpg" alt="Red and black hair scattered with cotton swabs" loading="lazy"></figure>
+      <figure class="rv d1"><img src="a/photo-lacrosse.jpg" alt="Lacrosse stick on a chalk-covered paving stone with equations" loading="lazy"></figure>
+      <figure class="rv"><img src="a/photo-tv.jpg" alt="Retro TV screen showing a collage of eyes and swirling lines" loading="lazy"></figure>
+      <figure class="rv d1"><img src="a/photo-field.jpg" alt="Athlete lying on grass holding a lacrosse stick and syringe" loading="lazy"></figure>
+      <figure class="rv"><img src="a/photo-money.jpg" alt="Woman facing a white wall with an American flag and dollar bills" loading="lazy"></figure>
+      <figure class="rv d1"><img src="a/photo-bars.jpg" alt="Woman behind bars under pink and rainbow light" loading="lazy"></figure>
     </div>
   </div></section>
   <div class="band next wrap"><a class="link" href="#ventures">← Entrepreneurship</a><a class="link" href="#about">Next: About me →</a></div>
@@ -614,7 +647,7 @@ $('#mq').innerHTML=mtxt+mtxt;
 
 /* routing */
 const views={home:'v-home',social:'v-social',film:'v-film',ventures:'v-ventures',about:'v-about'};
-const subOf={contents:'home',hullabaloo:'social',glia:'social',fizz:'social',sizzle:'social',ugc:'social',tarot:'film',kapwa:'film',tiki:'film',innovation:'social','innovation-e':'ventures',classwork:'ventures',lyc:'ventures',skills:'about',whoami:'about',contact:null};
+const subOf={contents:'home',hullabaloo:'social',glia:'social',fizz:'social',sizzle:'social',ugc:'social',tarot:'film',kapwa:'film',tiki:'film',photo:'film',innovation:'social','innovation-e':'ventures',classwork:'ventures',lyc:'ventures',skills:'about',whoami:'about',contact:null};
 let cur=null;
 function route(){
   const h=location.hash.slice(1)||'home';
